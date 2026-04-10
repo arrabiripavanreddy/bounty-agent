@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────
+#  Bug Bounty Agent — config.yaml
+#  Fill this out per program before each run.
+# ─────────────────────────────────────────────
+
+# Target root domain
+target: ""
+
+# Program name (used in report headers)
+program: "Example Corp Bug Bounty"
+
+# Platform: HackerOne | Bugcrowd | Intigriti | Direct
+platform: "HackerOne"
+
+# Scope — copy directly from the program's scope page
+scope:
+  # Wildcard and explicit in-scope domains
+  allowed_domains:
+    - "*.example.com"
+    - "example.com"
+
+  # Domains explicitly excluded by the program
+  excluded_domains:
+    - "admin.example.com"
+    - "careers.example.com"
+
+  # URL paths to never touch (logout, delete actions, etc.)
+  excluded_paths:
+    - "/logout"
+    - "/delete"
+    - "/admin/destroy"
+
+# Nuclei requests/second — keep low to avoid WAF blocks (10–50)
+nuclei_rate_limit: 30
+
+# Minimum severity to auto-generate reports for
+# critical | high | medium | low
+min_severity: "medium"
